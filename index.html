@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Best Solar & Batteries — Find Your Savings</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sun: #F5A623;
+  --sun-pale: #FFF4E0;
+  --green: #00C97A;
+  --green-dim: rgba(0,201,122,0.12);
+  --dark: #0A0F1E;
+  --dark2: #111827;
+  --mid: #1E2A3B;
+  --text: #F0F4FF;
+  --text-2: #8A9BB8;
+  --text-3: #4A5A72;
+  --white: #ffffff;
+  --border: rgba(255,255,255,0.08);
+  --r: 20px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--dark);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── BACKGROUND ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245,166,35,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0,201,122,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 10% 60%, rgba(245,166,35,0.06) 0%, transparent 50%);
+  pointer-events:none;z-index:0;
+}
+
+/* subtle grain */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.4;
+}
+
+.app{
+  max-width:480px;
+  margin:0 auto;
+  padding:0 0 80px;
+  position:relative;z-index:1;
+}
+
+/* ── HEADER ── */
+.hero{
+  padding:48px 24px 32px;
+  text-align:center;
+}
+
+.logo-mark{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:32px;
+  padding:8px 16px 8px 10px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  border-radius:100px;
+  backdrop-filter:blur(10px);
+}
+
+.logo-icon{
+  width:28px;height:28px;
+  background:linear-gradient(135deg,var(--sun),#E8920A);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.logo-icon svg{width:16px;height:16px;}
+
+.logo-name{
+  font-size:12px;font-weight:700;
+  letter-spacing:0.5px;
+  color:var(--text);
+}
+
+.hero-eyebrow{
+  font-size:11px;font-weight:600;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--sun);
+  margin-bottom:14px;
+  opacity:0.9;
+}
+
+.hero-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(32px,8vw,42px);
+  line-height:1.1;
+  color:var(--white);
+  margin-bottom:16px;
+  letter-spacing:-0.5px;
+}
+
+.hero-title em{
+  font-style:italic;
+  color:var(--sun);
+}
+
+.hero-sub{
+  font-size:15px;
+  color:var(--text-2);
+  line-height:1.6;
+  max-width:320px;
+  margin:0 auto 28px;
+  font-weight:400;
+}
+
+.trust-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.trust-pill{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--text-3);
+  letter-spacing:0.3px;
+}
+
+.trust-pill span{color:var(--green);}
+
+/* ── PROGRESS ── */
+.progress-wrap{
+  padding:0 24px;
+  margin-bottom:8px;
+}
+
+.progress-track{
+  height:3px;
+  background:rgba(255,255,255,0.07);
+  border-radius:2px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--sun),var(--green));
+  border-radius:2px;
+  transition:width 0.5s cubic-bezier(0.4,0,0.2,1);
+  width:0%;
+}
+
+.step-label{
+  display:flex;
+  justify-content:space-between;
+  padding:6px 0 16px;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--text-3);
+}
+
+/* ── STEPS ── */
+.step{
+  display:none;
+  padding:0 24px;
+  animation:stepIn 0.35s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+.step.active{display:block;}
+
+@keyframes stepIn{
+  from{opacity:0;transform:translateY(16px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ── CARDS ── */
+.card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:22px;
+  margin-bottom:12px;
+  backdrop-filter:blur(10px);
+}
+
+.card-title{
+  font-family:'DM Serif Display',serif;
+  font-size:22px;
+  color:var(--white);
+  margin-bottom:6px;
+  line-height:1.2;
+}
+
+.card-sub{
+  font-size:13px;
+  color:var(--text-2);
+  margin-bottom:22px;
+  line-height:1.5;
+  font-weight:400;
+}
+
+/* ── INPUTS ── */
+.field{margin-bottom:16px;}
+.field label{
+  display:block;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--text-3);
+  margin-bottom:8px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="tel"],
+input[type="email"],
+select{
+  width:100%;
+  background:rgba(255,255,255,0.06);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:14px;
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  font-size:16px;
+  font-weight:500;
+  padding:14px 16px;
+  transition:all 0.2s;
+  -webkit-appearance:none;
+}
+
+input:focus,select:focus{
+  outline:none;
+  border-color:var(--sun);
+  background:rgba(245,166,35,0.06);
+}
+
+input::placeholder{color:var(--text-3);}
+select option{background:var(--dark2);}
+
+/* slider */
+.slider-wrap{margin-bottom:16px;}
+.slider-labels{
+  display:flex;justify-content:space-between;
+  font-size:10px;font-weight:600;
+  color:var(--text-3);
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+
+.slider-val{
+  font-family:'DM Serif Display',serif;
+  font-size:36px;
+  color:var(--white);
+  text-align:center;
+  margin-bottom:10px;
+  line-height:1;
+}
+
+.slider-val span{font-size:20px;color:var(--sun);}
+
+input[type="range"]{
+  width:100%;
+  -webkit-appearance:none;
+  height:6px;
+  background:rgba(255,255,255,0.1);
+  border-radius:3px;
+  outline:none;
+}
+
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:24px;height:24px;
+  background:linear-gradient(135deg,var(--sun),#E8920A);
+  border-radius:50%;
+  cursor:pointer;
+  box-shadow:0 0 0 4px rgba(245,166,35,0.2);
+  transition:box-shadow 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover{
+  box-shadow:0 0 0 8px rgba(245,166,35,0.15);
+}
+
+/* option tiles */
+.tile-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.tile{
+  background:rgba(255,255,255,0.04);
+  border:1.5px solid rgba(255,255,255,0.09);
+  border-radius:14px;
+  padding:14px 12px;
+  cursor:pointer;
+  transition:all 0.2s;
+  text-align:center;
+}
+
+.tile:hover{
+  border-color:rgba(245,166,35,0.4);
+  background:rgba(245,166,35,0.06);
+}
+
+.tile.selected{
+  border-color:var(--sun);
+  background:rgba(245,166,35,0.1);
+}
+
+.tile-emoji{font-size:22px;margin-bottom:6px;}
+.tile-label{font-size:12px;font-weight:600;color:var(--text);}
+.tile-sub{font-size:10px;color:var(--text-3);margin-top:2px;}
+
+/* ── BUTTONS ── */
+.btn-primary{
+  width:100%;
+  background:linear-gradient(135deg,var(--sun) 0%,#E8920A 100%);
+  border:none;
+  border-radius:16px;
+  color:var(--dark);
+  font-family:'Outfit',sans-serif;
+  font-size:15px;
+  font-weight:800;
+  padding:18px;
+  cursor:pointer;
+  letter-spacing:0.3px;
+  transition:all 0.2s;
+  box-shadow:0 8px 32px rgba(245,166,35,0.3);
+  margin-top:8px;
+}
+
+.btn-primary:hover{
+  transform:translateY(-1px);
+  box-shadow:0 12px 40px rgba(245,166,35,0.4);
+}
+
+.btn-primary:active{transform:translateY(0);}
+
+.btn-back{
+  background:none;
+  border:none;
+  color:var(--text-3);
+  font-family:'Outfit',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  padding:12px 0;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:8px;
+  letter-spacing:0.3px;
+}
+
+/* ── RESULTS ── */
+.result-hero{
+  background:linear-gradient(135deg,rgba(245,166,35,0.15),rgba(0,201,122,0.1));
+  border:1.5px solid rgba(245,166,35,0.3);
+  border-radius:var(--r);
+  padding:28px 22px;
+  text-align:center;
+  margin-bottom:12px;
+  position:relative;
+  overflow:hidden;
+}
+
+.result-hero::before{
+  content:'';
+  position:absolute;
+  top:-40px;right:-40px;
+  width:150px;height:150px;
+  background:radial-gradient(circle,rgba(245,166,35,0.15),transparent 70%);
+  border-radius:50%;
+}
+
+.result-eyebrow{
+  font-size:10px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--sun);margin-bottom:10px;
+}
+
+.result-name{
+  font-size:15px;font-weight:600;
+  color:var(--text-2);margin-bottom:6px;
+}
+
+.result-saving{
+  font-family:'DM Serif Display',serif;
+  font-size:56px;
+  color:var(--white);
+  line-height:1;
+  letter-spacing:-2px;
+  margin-bottom:4px;
+}
+
+.result-period{
+  font-size:13px;color:var(--text-2);font-weight:400;
+}
+
+.result-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.result-box{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px 14px;
+  text-align:center;
+}
+
+.result-box-val{
+  font-family:'DM Serif Display',serif;
+  font-size:26px;
+  color:var(--white);
+  line-height:1;
+  margin-bottom:4px;
+}
+
+.result-box-lbl{
+  font-size:10px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+  color:var(--text-3);
+}
+
+.result-box.green .result-box-val{color:var(--green);}
+
+/* lead capture */
+.lead-card{
+  background:linear-gradient(135deg,rgba(0,201,122,0.1),rgba(0,201,122,0.05));
+  border:1.5px solid rgba(0,201,122,0.25);
+  border-radius:var(--r);
+  padding:24px 22px;
+  margin-bottom:12px;
+}
+
+.lead-title{
+  font-family:'DM Serif Display',serif;
+  font-size:20px;
+  color:var(--white);
+  margin-bottom:6px;
+  line-height:1.2;
+}
+
+.lead-sub{
+  font-size:13px;color:var(--text-2);
+  margin-bottom:20px;line-height:1.5;font-weight:400;
+}
+
+/* success */
+.success-screen{
+  display:none;
+  text-align:center;
+  padding:48px 24px;
+  animation:stepIn 0.4s ease forwards;
+}
+
+.success-icon{
+  width:72px;height:72px;
+  background:linear-gradient(135deg,var(--green),#00A362);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;
+  box-shadow:0 0 0 12px rgba(0,201,122,0.1),0 0 0 24px rgba(0,201,122,0.05);
+}
+
+.success-title{
+  font-family:'DM Serif Display',serif;
+  font-size:30px;color:var(--white);
+  margin-bottom:12px;line-height:1.2;
+}
+
+.success-sub{
+  font-size:15px;color:var(--text-2);
+  line-height:1.6;max-width:300px;margin:0 auto 32px;font-weight:400;
+}
+
+.success-detail{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  text-align:left;
+  max-width:320px;
+  margin:0 auto;
+}
+
+.success-row{
+  display:flex;justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+.success-row:last-child{border-bottom:none;}
+.success-row span:first-child{color:var(--text-3);}
+.success-row span:last-child{color:var(--text);font-weight:600;}
+
+/* disclaimer */
+.disclaimer{
+  font-size:10px;color:var(--text-3);
+  text-align:center;padding:0 24px;
+  line-height:1.6;margin-top:8px;
+}
+
+/* ── FLOATING BADGE ── */
+.float-badge{
+  position:fixed;
+  bottom:24px;right:24px;
+  background:var(--dark2);
+  border:1px solid var(--border);
+  border-radius:100px;
+  padding:8px 14px 8px 10px;
+  display:flex;align-items:center;gap:8px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
+  z-index:100;
+}
+
+.float-dot{
+  width:8px;height:8px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 0 3px rgba(0,201,122,0.2);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(0,201,122,0.2);}
+  50%{box-shadow:0 0 0 6px rgba(0,201,122,0.1);}
+}
+
+.float-text{font-size:11px;font-weight:600;color:var(--text-2);}
+
+/* ── HIGHLIGHTS ── */
+.highlight-amber{color:var(--sun);}
+.highlight-green{color:var(--green);}
+
+/* number input grid */
+.num-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HERO -->
+  <div class="hero" id="heroSection">
+    <div class="logo-mark">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </div>
+      <span class="logo-name">Best Solar & Batteries</span>
+    </div>
+
+    <div class="hero-eyebrow">Free Energy Analysis</div>
+    <h1 class="hero-title">How much could you<br><em>actually</em> save?</h1>
+    <p class="hero-sub">Answer 4 quick questions and get a personalised savings estimate for your home — no obligation, no sales pressure.</p>
+
+    <div class="trust-row">
+      <div class="trust-pill"><span>★★★★★</span> 700+ Reviews</div>
+      <div class="trust-pill"><span>#1</span> Battery Installer SA</div>
+      <div class="trust-pill"><span>✓</span> Free & Instant</div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap" id="progressWrap" style="display:none;">
+    <div class="step-label">
+      <span id="stepLabelLeft">Your Home</span>
+      <span id="stepLabelRight">Step <span id="stepNum">1</span> of 5</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- ── STEP 1 — BILL ── -->
+  <div class="step active" id="step1">
+    <div class="card">
+      <div class="card-title">What's your power bill?</div>
+      <div class="card-sub">Your quarterly electricity bill — check your most recent one for accuracy.</div>
+
+      <div class="slider-wrap">
+        <div class="slider-labels">
+          <span>$150</span>
+          <span>$600+</span>
+        </div>
+        <div class="slider-val" id="billDisplay"><span>$</span>320</div>
+        <input type="range" id="billSlider" min="150" max="600" step="10" value="320" oninput="updateBill(this.value)">
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(245,166,35,0.07);border:1px solid rgba(245,166,35,0.15);border-radius:12px;margin-bottom:4px;">
+        <span style="font-size:18px;">💡</span>
+        <span style="font-size:12px;color:var(--text-2);line-height:1.4;">Average Australian household pays <strong style="color:var(--text);">$320–$380</strong> per quarter</span>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goStep(2)">Continue →</button>
+    <p class="disclaimer" style="margin-top:16px;">Takes about 60 seconds · No account needed</p>
+  </div>
+
+  <!-- ── STEP 2 — HOME ── -->
+  <div class="step" id="step2">
+    <button class="btn-back" onclick="goStep(1)">← Back</button>
+    <div class="card">
+      <div class="card-title">Tell us about your home</div>
+      <div class="card-sub">This helps us size the right system and check we can actually help you.</div>
+
+      <div class="field">
+        <label>Suburb or Postcode</label>
+        <input type="text" id="suburb" placeholder="e.g. Glenelg, 5045" />
+      </div>
+
+      <div class="num-grid">
+        <div class="field">
+          <label>Bedrooms</label>
+          <select id="bedrooms">
+            <option value="1">1 bed</option>
+            <option value="2">2 bed</option>
+            <option value="3" selected>3 bed</option>
+            <option value="4">4 bed</option>
+            <option value="5">5+ bed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Occupants</label>
+          <select id="occupants">
+            <option value="1">1 person</option>
+            <option value="2">2 people</option>
+            <option value="3" selected>3–4 people</option>
+            <option value="4">5+ people</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Roof type</label>
+        <div class="tile-grid">
+          <div class="tile selected" onclick="selectTile(this,'colorbond')" data-group="roof" data-val="colorbond">
+            <div class="tile-emoji">🏗️</div>
+            <div class="tile-label">Colorbond / Metal</div>
+            <div class="tile-sub">Most common</div>
+          </div>
+          <div class="tile" onclick="selectTile(this,'concrete')" data-group="roof" data-val="concrete">
+            <div class="tile-emoji">🏠</div>
+            <div class="tile-label">Concrete Tile</div>
+            <div class="tile-sub">Cement tiles</div>
+          </div>
+          <div class="tile" onclick="selectTile(this,'terracotta')" data-group="roof" data-val="terracotta">
+            <div class="tile-emoji">🧱</div>
+            <div class="tile-label">Terracotta</div>
+            <div class="tile-sub">Clay / terracotta</div>
+          </div>
+          <div class="tile" onclick="selectTile(this,'flat')" data-group="roof" data-val="flat">
+            <div class="tile-emoji">⬜</div>
+            <div class="tile-label">Flat / Other</div>
+            <div class="tile-sub">Membrane or flat</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Electrical phase</label>
+        <div class="tile-grid">
+          <div class="tile selected" onclick="selectTile(this,'single')" data-group="phase" data-val="single">
+            <div class="tile-emoji">⚡</div>
+            <div class="tile-label">Single Phase</div>
+            <div class="tile-sub">Most homes</div>
+          </div>
+          <div class="tile" onclick="selectTile(this,'three')" data-group="phase" data-val="three">
+            <div class="tile-emoji">⚡⚡</div>
+            <div class="tile-label">Three Phase</div>
+            <div class="tile-sub">Larger homes / EVs</div>
+          </div>
+          <div class="tile" onclick="selectTile(this,'unknown')" data-group="phase" data-val="unknown">
+            <div class="tile-emoji">❓</div>
+            <div class="tile-label">Not Sure</div>
+            <div class="tile-sub">We'll confirm</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Home ownership</label>
+        <div class="tile-grid">
+          <div class="tile selected" onclick="selectTile(this,'own')" data-group="ownership" data-val="own">
+            <div class="tile-emoji">🏠</div>
+            <div class="tile-label">I own it</div>
+            <div class="tile-sub">Freehold or mortgage</div>
+          </div>
+          <div class="tile" onclick="selectTile(this,'rent')" data-group="ownership" data-val="rent">
+            <div class="tile-emoji">🔑</div>
+            <div class="tile-label">I rent</div>
+            <div class="tile-sub">Tenant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="checkQualifiers()">Continue →</button>
+  </div>
+
+  <!-- ── DISQUALIFIED — TERRACOTTA ── -->
+  <div class="step" id="step-terracotta">
+    <div class="card" style="text-align:center;padding:32px 24px;">
+      <div style="font-size:52px;margin-bottom:16px;">🧱</div>
+      <div class="card-title" style="margin-bottom:10px;">Terracotta roofs need a specialist assessment</div>
+      <div class="card-sub" style="margin-bottom:20px;">Terracotta tiles are fragile and require special mounting brackets that most installers don't carry. Best Solar can still potentially help — but we need to assess your roof in person first before quoting.</div>
+      <div style="padding:14px 16px;background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;margin-bottom:20px;text-align:left;">
+        <div style="font-size:11px;font-weight:700;color:var(--sun);margin-bottom:6px;">What this means for you</div>
+        <div style="font-size:12px;color:var(--text-2);line-height:1.65;">
+          ✓ Solar is still possible on terracotta roofs<br>
+          ✓ Specialist tiles and brackets required<br>
+          ✓ May add $500–$1,500 to install cost<br>
+          ✓ Free assessment determines feasibility
+        </div>
+      </div>
+    </div>
+    <div class="lead-card">
+      <div class="lead-title">Book a free roof assessment</div>
+      <div class="lead-sub">One of our terracotta specialists will visit your home and tell you exactly what's possible — no obligation.</div>
+      <div class="field"><label>Your Name</label><input type="text" id="tName" placeholder="First name" /></div>
+      <div class="field" style="margin-bottom:8px;"><label>Mobile Number</label><input type="tel" id="tPhone" placeholder="04XX XXX XXX" /></div>
+      <button class="btn-primary" style="background:linear-gradient(135deg,var(--sun),#C97F10);box-shadow:0 8px 32px rgba(245,166,35,0.25);" onclick="submitDisqual('terracotta')">Book Free Assessment →</button>
+    </div>
+    <button class="btn-back" onclick="goStep(2)" style="display:block;margin:8px auto 0;">← Change roof type</button>
+  </div>
+
+  <!-- ── DISQUALIFIED — RENTER ── -->
+  <div class="step" id="step-renter">
+    <div class="card" style="text-align:center;padding:32px 24px;">
+      <div style="font-size:52px;margin-bottom:16px;">🔑</div>
+      <div class="card-title" style="margin-bottom:10px;">Solar needs to go through your landlord</div>
+      <div class="card-sub" style="margin-bottom:20px;">As a tenant, solar would need your landlord's approval. The good news — landlords are increasingly open to it, especially as it adds property value and attracts better tenants.</div>
+      <div style="padding:14px 16px;background:var(--green-dim);border:1px solid rgba(0,201,122,0.2);border-radius:12px;margin-bottom:20px;text-align:left;">
+        <div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:6px;">What we can do</div>
+        <div style="font-size:12px;color:var(--text-2);line-height:1.65;">
+          ✓ Provide a proposal letter for your landlord<br>
+          ✓ Show them the property value increase<br>
+          ✓ Handle all the conversation for you<br>
+          ✓ Get you set up once they approve
+        </div>
+      </div>
+    </div>
+    <div class="lead-card">
+      <div class="lead-title">Let us talk to your landlord</div>
+      <div class="lead-sub">We'll send them a professional proposal showing the benefits. Many landlords say yes when it's presented properly.</div>
+      <div class="field"><label>Your Name</label><input type="text" id="rName" placeholder="First name" /></div>
+      <div class="field" style="margin-bottom:8px;"><label>Mobile Number</label><input type="tel" id="rPhone" placeholder="04XX XXX XXX" /></div>
+      <button class="btn-primary" style="background:linear-gradient(135deg,var(--green),#00A362);box-shadow:0 8px 32px rgba(0,201,122,0.25);" onclick="submitDisqual('renter')">Send Landlord Proposal →</button>
+    </div>
+    <button class="btn-back" onclick="goStep(2)" style="display:block;margin:8px auto 0;">← Change ownership</button>
+  </div>
+
+  <!-- ── STEP 3 — USAGE ── -->
+  <div class="step" id="step3">
+    <button class="btn-back" onclick="goStep(2)">← Back</button>
+    <div class="card">
+      <div class="card-title">How do you use energy?</div>
+      <div class="card-sub">Select everything that applies — this shapes your savings estimate.</div>
+
+      <div class="tile-grid">
+        <div class="tile" onclick="toggleTile(this)" data-val="ac">
+          <div class="tile-emoji">❄️</div>
+          <div class="tile-label">Air Con</div>
+          <div class="tile-sub">Regular use</div>
+        </div>
+        <div class="tile" onclick="toggleTile(this)" data-val="ev">
+          <div class="tile-emoji">🚗</div>
+          <div class="tile-label">EV Charging</div>
+          <div class="tile-sub">At home</div>
+        </div>
+        <div class="tile" onclick="toggleTile(this)" data-val="pool">
+          <div class="tile-emoji">🏊</div>
+          <div class="tile-label">Pool / Spa</div>
+          <div class="tile-sub">Pump running</div>
+        </div>
+        <div class="tile" onclick="toggleTile(this)" data-val="wfh">
+          <div class="tile-emoji">💻</div>
+          <div class="tile-label">Work From Home</div>
+          <div class="tile-sub">Most days</div>
+        </div>
+        <div class="tile" onclick="toggleTile(this)" data-val="hotwater">
+          <div class="tile-emoji">🚿</div>
+          <div class="tile-label">Electric Hot Water</div>
+          <div class="tile-sub">Not gas</div>
+        </div>
+        <div class="tile" onclick="toggleTile(this)" data-val="battery">
+          <div class="tile-emoji">🔋</div>
+          <div class="tile-label">Interested in Battery</div>
+          <div class="tile-sub">Store energy</div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label>When is most energy used?</label>
+        <div class="tile-grid" style="margin-bottom:0;">
+          <div class="tile selected" onclick="selectTile(this,'day')" data-group="timing" data-val="day">
+            <div class="tile-emoji">☀️</div>
+            <div class="tile-label">Daytime</div>
+            <div class="tile-sub">Home during day</div>
+          </div>
+          <div class="tile" onclick="selectTile(this,'night')" data-group="timing" data-val="night">
+            <div class="tile-emoji">🌙</div>
+            <div class="tile-label">Evenings</div>
+            <div class="tile-sub">Out during day</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="calculateAndShow()">Calculate My Savings →</button>
+  </div>
+
+  <!-- ── STEP 4 — RESULTS ── -->
+  <div class="step" id="step4">
+    <button class="btn-back" onclick="goStep(3)">← Back</button>
+
+    <div class="result-hero">
+      <div class="result-eyebrow">Estimated Annual Saving Range</div>
+      <div class="result-name" id="resultName">Based on your usage profile</div>
+      <!-- RANGE display -->
+      <div style="display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:4px;">
+        <div style="font-family:'DM Serif Display',serif;font-size:38px;color:var(--text-2);line-height:1;letter-spacing:-1px;" id="resultSavingLow">$0</div>
+        <div style="font-size:18px;color:var(--text-3);font-weight:300;">–</div>
+        <div class="result-saving" id="resultSaving" style="font-size:52px;">$0</div>
+      </div>
+      <div class="result-period">per year · estimated range <span id="resultBattery"></span></div>
+      <div style="display:inline-block;margin-top:8px;padding:5px 12px;background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.2);border-radius:100px;font-size:10px;font-weight:600;color:var(--sun);letter-spacing:.5px;">ESTIMATE ONLY — actual savings vary by home</div>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-box">
+        <div class="result-box-val" id="resultSystem">0 kW</div>
+        <div class="result-box-lbl">Indicative System</div>
+      </div>
+      <div class="result-box green">
+        <div class="result-box-val" id="resultMonthly">$0</div>
+        <div class="result-box-lbl">Est. Monthly Bill</div>
+      </div>
+      <div class="result-box">
+        <div class="result-box-val" id="resultPayback">0 yrs</div>
+        <div class="result-box-lbl">Typical Payback</div>
+      </div>
+      <div class="result-box green">
+        <div class="result-box-val" id="result10yr">$0</div>
+        <div class="result-box-lbl">10-Year Est. Range</div>
+      </div>
+    </div>
+
+    <!-- What affects your actual saving -->
+    <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin-bottom:12px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-3);margin-bottom:10px;">What affects your actual saving</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;gap:8px;font-size:12px;color:var(--text-2);"><span style="color:var(--sun);">→</span>Roof orientation and shading — confirmed on site assessment</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:var(--text-2);"><span style="color:var(--sun);">→</span>Your actual usage patterns vs the estimate above</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:var(--text-2);"><span style="color:var(--sun);">→</span>Current and future electricity tariffs</div>
+        <div id="phaseNote" style="display:none;gap:8px;font-size:12px;color:var(--text-2);"><span style="color:var(--sun);">→</span>Three-phase connection — may allow larger system sizing</div>
+      </div>
+    </div>
+
+    <div class="lead-card">
+      <div class="lead-title">Want the exact figures?</div>
+      <div class="lead-sub">A free site assessment gives you precise numbers — roof orientation, shading analysis, exact system size, and a firm quote with no obligation.</div>
+
+      <div class="field">
+        <label>Your Name</label>
+        <input type="text" id="leadName" placeholder="First name" />
+      </div>
+      <div class="field">
+        <label>Mobile Number</label>
+        <input type="tel" id="leadPhone" placeholder="04XX XXX XXX" />
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <label>Email (optional)</label>
+        <input type="email" id="leadEmail" placeholder="your@email.com" />
+      </div>
+
+      <button class="btn-primary" style="background:linear-gradient(135deg,var(--green),#00A362);box-shadow:0 8px 32px rgba(0,201,122,0.3);" onclick="submitLead()">
+        Book Free Site Assessment →
+      </button>
+      <p style="font-size:11px;color:var(--text-3);text-align:center;margin-top:10px;">One of our energy advisors will call you within 2 hours</p>
+    </div>
+
+    <div class="disclaimer">These are estimates only, based on SA average tariffs (38¢/kWh import, 8¢/kWh feed-in) and typical usage profiles for your home size. The range shown reflects low and high scenarios. Actual savings depend on your roof, usage habits, and network tariff. A free site assessment provides exact, personalised figures.</div>
+  </div>
+
+</div><!-- end .app -->
+
+<!-- SUCCESS -->
+<div class="success-screen" id="successScreen">
+  <div class="success-icon">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+  </div>
+  <div class="success-title">You're all set,<br><span id="successName">mate</span>.</div>
+  <div class="success-sub">We'll call you within 2 hours to walk through your personalised savings report.</div>
+  <div class="success-detail">
+    <div class="success-row">
+      <span>Estimated saving</span>
+      <span id="successSaving" style="color:var(--green);">—</span>
+    </div>
+    <div class="success-row">
+      <span>Indicative system</span>
+      <span id="successSystem">—</span>
+    </div>
+    <div class="success-row">
+      <span>10-year est. range</span>
+      <span id="success10yr" style="color:var(--green);">—</span>
+    </div>
+    <div class="success-row">
+      <span>Next step</span>
+      <span>We'll call you ☎️</span>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING BADGE -->
+<div class="float-badge">
+  <div class="float-dot"></div>
+  <span class="float-text">700+ SA families already saving</span>
+</div>
+
+<script>
+let currentStep = 1;
+let calcResults = {};
+
+const STEP_LABELS = {
+  1: 'Your Bill',
+  2: 'Your Home',
+  3: 'Usage Profile',
+  4: 'Your Savings',
+  5: 'Your Savings'
+};
+
+function updateBill(val){
+  const v = parseInt(val);
+  document.getElementById('billDisplay').innerHTML = `<span>$</span>${v}${v>=600?'+':''}`;
+}
+
+function goStep(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  const el = document.getElementById('step'+n);
+  if(el) el.classList.add('active');
+  currentStep = n;
+
+  const hero = document.getElementById('heroSection');
+  const prog = document.getElementById('progressWrap');
+
+  if(n === 1){
+    hero.style.display = 'block';
+    prog.style.display = 'none';
+  } else {
+    hero.style.display = 'none';
+    prog.style.display = 'block';
+    const pct = typeof n === 'number' ? Math.min((n-1)/4*100, 100) : 50;
+    document.getElementById('progressFill').style.width = pct+'%';
+    document.getElementById('stepNum').innerText = typeof n === 'number' ? n : '—';
+    document.getElementById('stepLabelLeft').innerText = STEP_LABELS[n] || 'Almost there';
+  }
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goDisqual(type){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step-'+type).classList.add('active');
+
+  const hero = document.getElementById('heroSection');
+  const prog = document.getElementById('progressWrap');
+  hero.style.display = 'none';
+  prog.style.display = 'block';
+  document.getElementById('progressFill').style.width = '50%';
+  document.getElementById('stepNum').innerText = '—';
+  document.getElementById('stepLabelLeft').innerText = 'Just a moment';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function selectTile(el, val){
+  const group = el.dataset.group;
+  document.querySelectorAll(`[data-group="${group}"]`).forEach(t=>t.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function toggleTile(el){
+  el.classList.toggle('selected');
+}
+
+function getSelectedTiles(group){
+  const tiles = document.querySelectorAll(`[data-group="${group}"].selected`);
+  return tiles.length ? tiles[0].dataset.val : null;
+}
+
+function getToggledTiles(){
+  const tiles = document.querySelectorAll('.tile.selected:not([data-group])');
+  return Array.from(tiles).map(t=>t.dataset.val);
+}
+
+// ── QUALIFIER CHECK ──
+function checkQualifiers(){
+  const roof      = getSelectedTiles('roof')      || 'colorbond';
+  const ownership = getSelectedTiles('ownership') || 'own';
+
+  if(roof === 'terracotta'){
+    goDisqual('terracotta');
+    return;
+  }
+  if(ownership === 'rent'){
+    goDisqual('renter');
+    return;
+  }
+
+  goStep(3);
+}
+
+function submitDisqual(type){
+  const nameId  = type==='terracotta' ? 'tName' : 'rName';
+  const phoneId = type==='terracotta' ? 'tPhone' : 'rPhone';
+  const name    = document.getElementById(nameId)?.value.trim();
+  const phone   = document.getElementById(phoneId)?.value.trim();
+  if(!name){ document.getElementById(nameId).style.borderColor='var(--sun)'; document.getElementById(nameId).focus(); return; }
+  if(!phone){ document.getElementById(phoneId).style.borderColor='var(--sun)'; document.getElementById(phoneId).focus(); return; }
+
+  // Show success
+  document.querySelector('.app').style.display = 'none';
+  document.querySelector('.float-badge').style.display = 'none';
+  const ss = document.getElementById('successScreen');
+  ss.style.display = 'block';
+  document.getElementById('successName').innerText = name.split(' ')[0];
+  document.getElementById('successSaving').innerText = type==='terracotta' ? 'Assessment booked' : 'Proposal requested';
+  document.getElementById('successSystem').innerText = type==='terracotta' ? 'Specialist visit' : 'Landlord outreach';
+  document.getElementById('success10yr').innerText = 'TBC after assessment';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── CALCULATE WITH RANGE ──
+function calculateAndShow(){
+  const bill      = parseInt(document.getElementById('billSlider').value);
+  const annualBill= bill * 4;
+  const bedrooms  = parseInt(document.getElementById('bedrooms').value);
+  const timing    = getSelectedTiles('timing')    || 'day';
+  const phase     = getSelectedTiles('phase')     || 'single';
+  const appliances= getToggledTiles();
+  const hasBattery= appliances.includes('battery');
+  const hasEV     = appliances.includes('ev');
+  const hasPool   = appliances.includes('pool');
+
+  // System sizing
+  let kw = 2 + bedrooms * 1.5;
+  if(hasEV)   kw += 3;
+  if(hasPool) kw += 1.5;
+  if(phase === 'three') kw = Math.min(kw * 1.2, 30); // three phase allows larger
+  kw = Math.min(Math.max(kw, 6.6), phase==='three' ? 30 : 13.2);
+  const kwRounded = Math.round(kw * 2) / 2;
+
+  // SA constants
+  const importRate = 0.38;
+  const fitRate    = 0.08;
+  const sunHours   = 4.5; // SA average
+
+  const dailyGen   = kw * sunHours;
+  const dailyBill  = annualBill / 365;
+
+  // HIGH scenario — good roof orientation, daytime user
+  const selfConsumeHigh = timing === 'day' ? 0.7 : 0.45;
+  const dailySelfHigh   = Math.min(dailyGen * selfConsumeHigh, dailyBill / importRate);
+  const dailyExportHigh = Math.max(0, dailyGen - dailySelfHigh);
+  const dailySavingHigh = (dailySelfHigh * importRate) + (dailyExportHigh * fitRate);
+  const annualSavingHigh = Math.round(dailySavingHigh * 365 / 50) * 50; // round to nearest $50
+
+  // LOW scenario — partial shading, evening-heavy usage
+  const selfConsumeLow = timing === 'day' ? 0.45 : 0.25;
+  const dailySelfLow   = Math.min(dailyGen * selfConsumeLow, dailyBill / importRate);
+  const dailyExportLow = Math.max(0, dailyGen - dailySelfLow);
+  const dailySavingLow = (dailySelfLow * importRate) + (dailyExportLow * fitRate);
+  const annualSavingLow = Math.round(dailySavingLow * 365 / 50) * 50;
+
+  // Use midpoint for secondary calcs
+  const annualSavingMid = Math.round((annualSavingHigh + annualSavingLow) / 2);
+  const newAnnualBill   = Math.max(0, annualBill - annualSavingMid);
+  const newMonthlyBill  = Math.round(newAnnualBill / 12);
+
+  const systemCost = hasBattery ? kwRounded * 900 + 8000 : kwRounded * 900;
+  const payback    = Math.round(systemCost / annualSavingMid * 10) / 10;
+
+  // 10yr range with 3.5% bill escalation
+  let total10High = 0, total10Low = 0;
+  for(let y=1;y<=10;y++){
+    total10High += annualSavingHigh * Math.pow(1.035, y-1);
+    total10Low  += annualSavingLow  * Math.pow(1.035, y-1);
+  }
+  total10High = Math.round(total10High / 100) * 100;
+  total10Low  = Math.round(total10Low  / 100) * 100;
+
+  calcResults = {annualSavingHigh, annualSavingLow, annualSavingMid, kwRounded, newMonthlyBill, payback, total10High, total10Low, hasBattery, phase};
+
+  // Update UI
+  document.getElementById('resultSaving').innerText    = '$'+annualSavingHigh.toLocaleString();
+  document.getElementById('resultSavingLow').innerText = '$'+annualSavingLow.toLocaleString();
+  document.getElementById('resultSystem').innerText    = kwRounded+' kW';
+  document.getElementById('resultMonthly').innerText   = '$'+newMonthlyBill;
+  document.getElementById('resultPayback').innerText   = payback+' yrs';
+  document.getElementById('result10yr').innerText      = '$'+total10Low.toLocaleString()+'–$'+total10High.toLocaleString();
+  document.getElementById('resultBattery').innerText   = hasBattery ? '+ battery' : '';
+
+  // Show phase note if three phase
+  const phaseNote = document.getElementById('phaseNote');
+  if(phaseNote) phaseNote.style.display = phase==='three' ? 'flex' : 'none';
+
+  const suburb = document.getElementById('suburb').value.trim();
+  document.getElementById('resultName').innerText = suburb
+    ? `Estimated for ${suburb}`
+    : 'Based on your usage profile';
+
+  goStep(4);
+}
+
+function submitLead(){
+  const name  = document.getElementById('leadName').value.trim();
+  const phone = document.getElementById('leadPhone').value.trim();
+
+  if(!name){
+    document.getElementById('leadName').style.borderColor='var(--sun)';
+    document.getElementById('leadName').focus();
+    return;
+  }
+  if(!phone){
+    document.getElementById('leadPhone').style.borderColor='var(--sun)';
+    document.getElementById('leadPhone').focus();
+    return;
+  }
+
+  document.querySelector('.app').style.display = 'none';
+  document.querySelector('.float-badge').style.display = 'none';
+  const ss = document.getElementById('successScreen');
+  ss.style.display = 'block';
+
+  document.getElementById('successName').innerText   = name.split(' ')[0];
+  document.getElementById('successSaving').innerText = '$'+calcResults.annualSavingLow.toLocaleString()+'–$'+calcResults.annualSavingHigh.toLocaleString()+'/yr est.';
+  document.getElementById('successSystem').innerText = calcResults.kwRounded+' kW'+(calcResults.hasBattery?' + battery':'');
+  document.getElementById('success10yr').innerText   = '$'+calcResults.total10Low.toLocaleString()+'–$'+calcResults.total10High.toLocaleString()+' est.';
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// init
+updateBill(320);
+</script>
+</body>
+</html>
